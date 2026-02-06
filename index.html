@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>my angel</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #4d4545;
+        text-align: center;
+        margin-top: 80px;
+    }
+
+    img {
+        width: 220px;
+        border-radius: 10px;
+    }
+
+    h2 {
+        margin: 20px 0;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: rgb(7, 7, 7);
+    }
+
+    #no {
+        background-color: #ddd;
+    }
+</style>
+</head>
+<body>
+
+<img src="c:\Users\Khali\Downloads\e32c6982-8e6a-45f5-8a00-48c755737862.jpg" alt="cute">
+
+<h2 id="question">Will you marry me ?</h2>
+
+<button id="yes" onclick="yesClicked()">Yes</button>
+<button id="no" onclick="noClicked()">No</button>
+
+<script>
+let noCount = 0;
+
+const texts = [
+    "Are you sure?",
+    "Really sure?",
+    "Think again 🥺",
+    "Don't break my heart 💔",
+    "Last chance 😢"
+];
+
+function noClicked() {
+    noCount++;
+
+    document.getElementById("question").innerText =
+        texts[Math.min(noCount - 1, texts.length - 1)];
+
+    let yesBtn = document.getElementById("yes");
+    let noBtn = document.getElementById("no");
+
+    let yesSize = 18 + noCount * 6;
+    let noSize = Math.max(10, 18 - noCount * 2);
+
+    yesBtn.style.fontSize = yesSize + "px";
+    noBtn.style.fontSize = noSize + "px";
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1> My heart will always be yours</h1>
+        <h2>I love you</h2>
+    `;
+}
+</script>
+
+</body>
+</html>
